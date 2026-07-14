@@ -1,0 +1,524 @@
+- _v: 2
+  name: Dash
+  automation:
+    - type: text
+      text: >-
+        When you take the Dash action, you gain extra movement for the current
+        turn. The increase equals your Speed after applying any modifiers. With
+        a Speed of 30 feet, for example, you can move up to 60 feet on your turn
+        if you Dash. If your Speed of 30 feet is reduced to 15 feet, you can
+        move up to 30 feet this turn if you Dash.
+
+        If you have a special speed, such as a Fly Speed or Swim Speed, you can use that speed instead of your Speed when you take this action. You choose which speed to use each time you take it.
+  verb: decides to
+  proper: true
+  activation_type: 1
+- _v: 2
+  name: Disengage
+  automation:
+    - type: text
+      text: If you take the Disengage action, your movement doesn’t provoke Opportunity Attacks for the rest of the current turn.
+  verb: decides to
+  proper: true
+  activation_type: 1
+- _v: 2
+  name: Dodge
+  automation:
+    - type: text
+      text: >-
+        If you take the Dodge action, you gain the following benefits: until the
+        start of your next turn, any attack roll made against you has Disadvantage
+        if you can see the attacker, and you make Dexterity saving throws with
+        Advantage.
+
+        You lose these benefits if you have the Incapacitated condition or if your Speed is 0.
+    - type: target
+      target: self
+      effects:
+        - type: ieffect2
+          name: Dodging
+          duration: "1"
+          effects:
+            save_adv:
+              - dex
+          attacks: []
+          buttons: []
+          end: false
+          conc: false
+          desc: >-
+            Until the start of your next turn:
+            - Any attack roll made against you has disadvantage if you can see the attacker.
+            - You make Dexterity saving throws with advantage.
+            You lose this benefit if you are incapacitated or if your speed is 0.
+          stacking: false
+  verb: decides to
+  proper: true
+  activation_type: 1
+- _v: 2
+  name: Help
+  automation:
+    - type: text
+      text: >-
+        When you take the Help action, you do one of the following.
+
+
+        **Assist an Ability Check.** Choose one of your skill or tool proficiencies and one ally who is near enough for you to assist verbally or physically when they make an ability check. That ally has Advantage on the next ability check they make with the chosen skill or tool. This benefit expires if the ally doesn’t use it before the start of your next turn. The DM has final say on whether your assistance is possible.
+
+
+        **Assist an Attack Roll.** You momentarily distract an enemy within 5 feet of you, giving Advantage to the next attack roll by one of your allies against that enemy. This benefit expires at the start of your next turn.
+    - type: target
+      target: self
+      effects:
+        - type: ieffect2
+          name: Helping
+          duration: "1"
+          attacks: []
+          buttons: []
+          end: false
+          conc: false
+          desc: You lend your aid to another creature in the completion of a task.
+          stacking: false
+          save_as: Helping
+    - type: target
+      target: all
+      effects:
+        - type: ieffect2
+          name: Being Helped
+          attacks: []
+          buttons: []
+          end: false
+          conc: false
+          desc: >-
+            You gain advantage on the next ability check you make with the skill or
+            tool chosen by the helper, provided that you makes the check before
+            the start of your helper's next turn.
+
+            Alternatively, if you attack the target your ally is distracting before their next turn, the first attack roll is made with advantage.
+          stacking: false
+          parent: Helping
+  verb: tries to
+  proper: true
+  activation_type: 1
+- _v: 2
+  name: Hide
+  automation:
+    - type: text
+      text: >-
+        With the Hide action, you try to conceal yourself. To do so, you must
+        succeed on a DC 15 Dexterity (Stealth) check while you’re Heavily Obscured
+        or behind Three-Quarters Cover or Total Cover, and you must be out of any
+        enemy’s line of sight; if you can see a creature, you can discern whether
+        it can see you.
+
+
+        On a successful check, you have the Invisible condition while hidden. Make note of your check’s total, which is the DC for a creature to find you with a Wisdom (Perception) check.
+
+
+        You stop being hidden immediately after any of the following occurs: you make a sound louder than a whisper, an enemy finds you, you make an attack roll, or you cast a spell with a Verbal component.
+    - type: target
+      target: self
+      effects:
+        - type: check
+          ability: stealth
+          dc: "15"
+          success: []
+          fail: []
+  verb: tries to
+  proper: true
+  activation_type: 1
+- _v: 2
+  name: Influence
+  automation:
+    - type: text
+      text: >
+        You urge a monster to do something. The DM determines whether the monster
+        feels willing, unwilling, or hesitant due to your interaction; this
+        determination establishes whether an ability check is necessary.
+
+
+
+        If you urge the monster to do something that it is hesitant to do, you must make an ability check, which is affected by the monster’s attitude: Indifferent, Friendly, or Hostile. On a successful check, the monster does as urged. On a failed check, you must wait before urging it in the same way again.
+
+
+
+        **Charisma (Deception)** Deceiving a monster that understands you
+
+        **Charisma (Intimidation)** Intimidating a monster
+
+        **Charisma (Performance)** Amusing a monster
+
+        **Charisma (Persuasion)** Persuading a monster that understands you
+
+        **Wisdom (Animal Handling)** Gently coaxing a Beast or Monstrosity
+
+
+        Use `-choice [deception|intimidation|performance|persuasion|animal handling]` to select a skill.
+      title: ""
+    - type: condition
+      condition: choice and choice in "deception"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: deception
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "intimidation"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: intimidation
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "performance"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: performance
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "persuasion"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: persuasion
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "animal handling"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: animalHandling
+      onFalse: []
+      errorBehaviour: "false"
+  proper: true
+  verb: attempts to
+  activation_type: 1
+- _v: 2
+  name: Ready
+  automation:
+    - type: text
+      text: >-
+        You take the Ready action to wait for a particular circumstance before you act. To do so, you take this action on your turn, which lets you act by taking a Reaction before the start of your next turn.
+
+
+        First, you decide what perceivable circumstance will trigger your Reaction. Then, you choose the action you will take in response to that trigger, or you choose to move up to your Speed in response to it. Examples include “If the cultist steps on the trapdoor, I’ll pull the lever that opens it,” and “If the zombie steps next to me, I move away.”
+
+
+        When the trigger occurs, you can either take your Reaction right after the trigger finishes or ignore the trigger.
+
+
+        When you Ready a spell, you cast it as normal (expending any resources used to cast it) but hold its energy, which you release with your Reaction when the trigger occurs. To be readied, a spell must have a casting time of an action, and holding on to the spell’s magic requires Concentration, which you can maintain up to the start of your next turn. If your Concentration is broken, the spell dissipates without taking effect.
+  verb: gets
+  proper: true
+  activation_type: 1
+- _v: 2
+  name: Search
+  automation:
+    - type: text
+      text: >-
+        When you take the Search action, you make a Wisdom check to discern
+        something that isn’t obvious. The Search table suggests which skills are
+        applicable when you take this action, depending on what you’re trying to
+        detect.
+
+
+        **Insight** Creature’s state of mind
+
+        **Medicine** Creature’s ailment or cause of death
+
+        **Perception** Concealed creature or object
+
+        **Survival** Tracks or food
+
+
+        Use `-choice [insight|medicine|perception|survival]` to select a skill.
+    - type: condition
+      condition: choice and choice in "insight"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: insight
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "medicine"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: medicine
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "perception"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: perception
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "survival"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: survival
+      onFalse: []
+      errorBehaviour: "false"
+  proper: false
+  verb: performs
+  activation_type: 1
+- _v: 2
+  name: Study
+  automation:
+    - type: text
+      text: >-
+        When you take the Study action, you make an Intelligence check to study
+        your memory, a book, a clue, or another source of knowledge and call to
+        mind an important piece of information about it.
+
+
+        The Areas of Knowledge table suggests which skills are applicable to various areas of knowledge.
+
+
+        **Arcana** Spells, magic items, eldritch symbols, magical traditions, planes of existence, and certain creatures (Aberrations, Constructs, Elementals, Fey, and Monstrosities)
+
+        **History** Historic events and people, ancient civilizations, wars, and certain creatures (Giants and Humanoids)
+
+        **Investigation** Traps, ciphers, riddles, and gadgetry
+
+        **Nature** Terrain, flora, weather, and certain creatures (Beasts, Dragons, Oozes, and Plants)
+
+        **Religion** Deities, religious hierarchies and rites, holy symbols, cults, and certain creatures (Celestials, Fiends, and Undead)
+
+
+        Use `-choice [arcana|history|investigation|nature|religion]` to select a skill.
+    - type: condition
+      condition: choice and choice in "arcana"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: arcana
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "history"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: history
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "investigation"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: investigation
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "nature"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: nature
+      onFalse: []
+      errorBehaviour: "false"
+    - type: condition
+      condition: choice and choice in "religion"
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: check
+              ability: religion
+      onFalse: []
+      errorBehaviour: "false"
+  proper: true
+  verb: decides to
+  activation_type: 1
+- _v: 2
+  name: Utilize
+  automation:
+    - type: text
+      text: You normally interact with an object while doing something else, such as
+        when you draw a sword as part of the Attack action. When an object
+        requires an action for its use, you take the Utilize action.
+  verb: decides to
+  proper: true
+  activation_type: 1
+- _v: 2
+  name: Grapple
+  automation:
+    - type: variable
+      name: escapeDC
+      value: 8 + caster.stats.get_mod('strength') + caster.stats.prof_bonus
+      onError: "0"
+    - type: target
+      target: 1
+      effects:
+        - type: condition
+          condition: target.saves.get('strength').value >
+            target.saves.get('dexterity').value
+          onTrue:
+            - type: save
+              stat: str
+              fail: []
+              success: []
+              dc: escapeDC
+          onFalse:
+            - type: save
+              stat: dex
+              fail: []
+              success: []
+              dc: escapeDC
+          errorBehaviour: "true"
+        - type: condition
+          condition: "not lastSaveDidPass "
+          onTrue:
+            - type: ieffect2
+              name: Grappled
+              buttons:
+                - label: Escape Grapple
+                  automation:
+                    - type: target
+                      target: self
+                      effects:
+                        - type: condition
+                          condition: target.saves.get('strength').value >
+                            target.saves.get('dexterity').value
+                          onTrue:
+                            - type: save
+                              stat: str
+                              fail: []
+                              success:
+                                - type: remove_ieffect
+                              dc: ""
+                          onFalse:
+                            - type: save
+                              stat: dex
+                              fail: []
+                              success:
+                                - type: remove_ieffect
+                              dc: ""
+                          errorBehaviour: "true"
+                  verb: attempts to break out of the grapple
+                  style: "3"
+                  defaultDC: escapeDC
+              save_as: grapple
+          onFalse: []
+          errorBehaviour: "false"
+    - type: condition
+      condition: "not lastSaveDidPass "
+      onTrue:
+        - type: target
+          target: self
+          effects:
+            - type: ieffect2
+              name: Grappling
+              buttons:
+                - label: Release Grapple
+                  automation:
+                    - type: remove_ieffect
+                      removeParent: always
+                  verb: lets go of their target
+                  style: "1"
+              desc: Grappling {{targets[0].name if str(targets[0])!=targets[0] else
+                targets[0]}}
+              parent: grapple
+      onFalse: []
+      errorBehaviour: "false"
+    - type: text
+      text: >-
+        Instead of using a weapon to make a melee attack, you can use a punch,
+        kick, headbutt, or similar forceful blow. In game terms, this is an
+        Unarmed Strike—a melee attack that involves you using your body to damage,
+        grapple, or shove a target within 5 feet of you.
+
+
+        The target must succeed on a Strength or Dexterity saving throw (it chooses which), or it has the Grappled condition. The DC for the saving throw and any escape attempts equals 8 plus your Strength modifier and Proficiency Bonus. This grapple is possible only if the target is no more than one size larger than you and if you have a hand free to grab it.
+  verb: tries to
+  proper: true
+- _v: 2
+  name: Shove
+  automation:
+    - type: text
+      text: >-
+        Instead of using a weapon to make a melee attack, you can use a punch,
+        kick, headbutt, or similar forceful blow. In game terms, this is an
+        Unarmed Strike—a melee attack that involves you using your body to damage,
+        grapple, or shove a target within 5 feet of you.
+
+
+        **Shove.** The target must succeed on a Strength or Dexterity saving throw (it chooses which), or you either push it 5 feet away or cause it to have the Prone condition. The DC for the saving throw equals 8 plus your Strength modifier and Proficiency Bonus. This shove is possible only if the target is no more than one size larger than you.
+
+
+        Use `-choice prone` to apply the Prone condition.
+    - type: variable
+      name: shoveDC
+      value: 8 + caster.stats.get_mod('strength') + caster.stats.prof_bonus
+      onError: "0"
+    - type: target
+      target: all
+      effects:
+        - type: condition
+          condition: target.saves.get('strength').value >
+            target.saves.get('dexterity').value
+          onTrue:
+            - type: save
+              stat: str
+              fail: []
+              success: []
+              dc: shoveDC
+          onFalse:
+            - type: save
+              stat: dex
+              fail: []
+              success: []
+              dc: shoveDC
+          errorBehaviour: "true"
+        - type: condition
+          condition: not lastSaveDidPass and choice and choice in "prone"
+          onTrue:
+            - type: ieffect2
+              name: Prone
+              desc: A prone creature's only movement option is to crawl, unless it stands up
+                and thereby ends the condition.
+              buttons:
+                - label: Stand Up
+                  automation:
+                    - type: remove_ieffect
+                  verb: stands up
+                  style: "3"
+          onFalse: []
+          errorBehaviour: "true"

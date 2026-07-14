@@ -1,1 +1,1 @@
-a import {{get_gvar("917c0254-a78e-4a54-920c-3b803635f8db")}}
+a import {{get_gvar('' if (character().csettings.get('version') == '2024' or '2024' in &ARGS&) and '2014' not in &ARGS& else '917c0254-a78e-4a54-920c-3b803635f8db')}}

@@ -1,5 +1,6 @@
 <drac2>
-aImport = load_yaml(get_gvar("917c0254-a78e-4a54-920c-3b803635f8db"))
+version = '2024' if (character().csettings.get('version') == '2024' or '2024' in &ARGS&) and '2014' not in &ARGS& else '2014'
+aImport = load_yaml(get_gvar("" if version == "2024" else "917c0254-a78e-4a54-920c-3b803635f8db"))
 aList = []
 
 for attack in aImport:
@@ -9,5 +10,5 @@ for combatant in combat().combatants:
   if combatant.creature_type:
     combatant.add_effect(name="Base Actions",attacks=aList)
 
-return "echo Base actions added to non-player characters!"
+return f"echo {version} base actions added to non-player characters!"
 </drac2>
